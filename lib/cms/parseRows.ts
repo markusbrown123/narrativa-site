@@ -132,15 +132,45 @@ export function isVisibleStatus(s: ContentStatus): boolean {
  * The column key for a header cell. Headers are matched loosely so a
  * friendlier spelling in the Sheet still works: "Image URL", "image url"
  * and "Image-URL" all mean `image_url`; "Barnes & Noble URL" means
- * `barnes_noble_url`.
+ * `barnes_noble_url`; "Flyer" and "Register link" mean `image_url` and
+ * `cta_url` (see HEADER_ALIASES).
  */
 export function normalizeHeader(header: string): string {
-  return String(header ?? "")
+  const key = String(header ?? "")
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "_")
     .replace(/^_+|_+$/g, "");
+  return HEADER_ALIASES[key] ?? key;
 }
+
+/**
+ * Friendlier names Nicole might give a column, and the column they mean.
+ * Applied after the loose match above, so "Flyer", "Register link" or
+ * "Registration URL" all work. Keep in step with HEADER_ALIASES in
+ * docs/sheet-tools/website-menu.gs.
+ */
+const HEADER_ALIASES: Record<string, string> = {
+  flyer: "image_url",
+  flyer_url: "image_url",
+  flyer_link: "image_url",
+  event_flyer: "image_url",
+  register: "cta_url",
+  register_link: "cta_url",
+  register_url: "cta_url",
+  registration: "cta_url",
+  registration_link: "cta_url",
+  registration_url: "cta_url",
+  rsvp_link: "cta_url",
+  ticket_link: "cta_url",
+  tickets_link: "cta_url",
+  button_text: "cta_label",
+  start_date: "event_date",
+  start_time: "event_time",
+  private_or_public: "visibility",
+  public_or_private: "visibility",
+};
+
 
 /** A data row with its row number in the Sheet (the header is row 1). */
 export interface NumberedRow {

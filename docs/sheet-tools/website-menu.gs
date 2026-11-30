@@ -340,12 +340,36 @@ function greyOutHiddenRows(sheet, statusCol, lastCol) {
 }
 
 /** Same rule as the website: "Image URL" and image_url are the same column. */
+// Friendlier column names and the column they mean. Keep in step with
+// HEADER_ALIASES in lib/cms/parseRows.ts on the website.
+var HEADER_ALIASES = {
+  flyer: "image_url",
+  flyer_url: "image_url",
+  flyer_link: "image_url",
+  event_flyer: "image_url",
+  register: "cta_url",
+  register_link: "cta_url",
+  register_url: "cta_url",
+  registration: "cta_url",
+  registration_link: "cta_url",
+  registration_url: "cta_url",
+  rsvp_link: "cta_url",
+  ticket_link: "cta_url",
+  tickets_link: "cta_url",
+  button_text: "cta_label",
+  start_date: "event_date",
+  start_time: "event_time",
+  private_or_public: "visibility",
+  public_or_private: "visibility",
+};
+
 function normalizeHeader(header) {
-  return String(header == null ? "" : header)
+  var key = String(header == null ? "" : header)
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "_")
     .replace(/^_+|_+$/g, "");
+  return HEADER_ALIASES[key] || key;
 }
 
 function columnLetter(col) {

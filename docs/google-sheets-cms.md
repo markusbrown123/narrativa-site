@@ -129,6 +129,9 @@ import into a fresh sheet. The columns:
   - `role`: shown exactly as typed (Keynote, Panel, ERG event, …); blank is fine.
   - `cta_url` + `cta_label`: the registration link and button text
     (default "Register").
+  - Friendlier column names work too: "Flyer" means `image_url`,
+    "Register link" or "Registration link" means `cta_url`, "Start date"
+    means `event_date`, "Start time" means `event_time`.
   - Upcoming or past is worked out from `event_date`; there is no
     `is_upcoming` column to keep in sync. Past events stay on the calendar,
     faded.
